@@ -1,0 +1,10 @@
+{
+  "name": "Luís Calculadora",
+  "short_name": "Luís Calc",
+  "start_url": "./Luís.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2196F3",
+  "description": "Uma calculadora criada por Luís."
+}

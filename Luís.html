@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luís Calculadora</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101827;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculadora {
+    width: 330px;
+    padding: 22px;
+    background: #1e293b;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px #0008;
+}
+
+h2 {
+    color: #38bdf8;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#visor {
+    width: 100%;
+    height: 80px;
+    background: #0f172a;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 32px;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #334155;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+.operador {
+    background: #0284c7;
+}
+
+.limpar {
+    background: #dc2626;
+}
+
+.igual {
+    background: #16a34a;
+    grid-column: span 2;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+footer {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+<h2>LUÍS CALCULADORA</h2>
+
+<input type="text" id="visor" value="0" readonly>
+
+<div class="botoes">
+
+<button class="limpar" onclick="limpar()">AC</button>
+<button onclick="apagar()">⌫</button>
+<button class="operador" onclick="adicionar('%')">%</button>
+<button class="operador" onclick="adicionar('/')">÷</button>
+
+<button onclick="adicionar('7')">7</button>
+<button onclick="adicionar('8')">8</button>
+<button onclick="adicionar('9')">9</button>
+<button class="operador" onclick="adicionar('*')">×</button>
+
+<button onclick="adicionar('4')">4</button>
+<button onclick="adicionar('5')">5</button>
+<button onclick="adicionar('6')">6</button>
+<button class="operador" onclick="adicionar('-')">−</button>
+
+<button onclick="adicionar('1')">1</button>
+<button onclick="adicionar('2')">2</button>
+<button onclick="adicionar('3')">3</button>
+<button class="operador" onclick="adicionar('+')">+</button>
+
+<button class="zero" onclick="adicionar('0')">0</button>
+<button onclick="adicionar('.')">.</button>
+<button class="igual" onclick="calcular()">=</button>
+
+</div>
+
+<footer>Desenvolvido por Luís</footer>
+
+</div>
+
+<script>
+const visor = document.getElementById("visor");
+
+function adicionar(valor) {
+    if (visor.value === "Erro") visor.value = "0";
+
+    if (visor.value === "0" && !"+-*/%.".includes(valor)) {
+        visor.value = valor;
+    } else {
+        visor.value += valor;
+    }
+}
+
+function limpar() {
+    visor.value = "0";
+}
+
+function apagar() {
+    visor.value = visor.value.slice(0, -1) || "0";
+}
+
+function calcular() {
+    try {
+        const expressao = visor.value;
+
+        if (!/^[0-9+\-*/%.() ]+$/.test(expressao)) {
+            throw new Error();
+        }
+
+        const resultado = Function(
+            '"use strict"; return (' + expressao + ')'
+        )();
+
+        visor.value = Number.isFinite(resultado)
+            ? String(Number(resultado.toPrecision(12)))
+            : "Erro";
+
+    } catch {
+        visor.value = "Erro";
+    }
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('Service Worker registado!'))
+      .catch(error => console.log('Erro:', error));
+  });
+}
+</script>
+<script>
+setTimeout(async () => {
+  if (!('serviceWorker' in navigator)) {
+    alert('Service Worker não é suportado!');
+    return;
+  }
+
+  const reg = await navigator.serviceWorker.getRegistration();
+
+  if (reg && reg.active) {
+    alert('SUCESSO! Service Worker está ATIVO!');
+  } else {
+    alert('Service Worker ainda não está ativo!');
+  }
+}, 2000);
+</script>
+ <script>
+(async () => {
+  try {
+    if (!('serviceWorker' in navigator)) {
+      alert('Este navegador não suporta Service Worker.');
+      return;
+    }
+
+    const reg = await navigator.serviceWorker.getRegistration();
+
+    if (reg) {
+      alert('Service Worker encontrado! Estado: ' +
+        (reg.active ? 'ATIVO' : 'REGISTADO, MAS AINDA NÃO ATIVO'));
+    } else {
+      alert('Nenhum Service Worker foi registado.');
+    }
+  } catch (erro) {
+    alert('Erro: ' + erro.message);
+  }
+})();
+</script>
+</body>
+</html>
