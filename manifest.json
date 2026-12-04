@@ -1,7 +1,7 @@
 {
   "name": "Luís Calculadora",
   "short_name": "Luís Calc",
-  "start_url": "./Luís.html",
+  "start_url": "./Luis.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
